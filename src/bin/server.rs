@@ -9,7 +9,7 @@ use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::broadcast::{channel, Sender};
 use tokio_websockets::{Message, ServerBuilder, WebSocketStream};
 
-const SERVER_ADDR: &str = "127.0.0.1:2000";
+const SERVER_ADDR: &str = "127.0.0.1:8080";
 
 async fn handle_connection(
     addr: SocketAddr,

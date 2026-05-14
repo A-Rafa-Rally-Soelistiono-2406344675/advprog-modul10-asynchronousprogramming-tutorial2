@@ -8,7 +8,7 @@ use std::error::Error;
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio_websockets::{ClientBuilder, Message};
 
-const WEBSOCKET_URI: &str = "ws://127.0.0.1:2000";
+const WEBSOCKET_URI: &str = "ws://127.0.0.1:8080";
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {

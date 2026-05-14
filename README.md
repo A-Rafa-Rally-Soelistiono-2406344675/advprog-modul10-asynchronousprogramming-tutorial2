@@ -37,3 +37,27 @@ Connected to ws://127.0.0.1:2000
 Type a message and press enter
 From server: hello
 ```
+
+## Experiment 2.2: Modifying Port
+
+**Which files need to be modified to change the WebSocket port to 8080?**
+
+Port harus diubah di dua sisi. Pada sisi server, alamat binding berada di `src/bin/server.rs` melalui `SERVER_ADDR`. Pada sisi client, alamat WebSocket berada di `src/bin/client.rs` melalui `WEBSOCKET_URI`. Keduanya harus memakai port yang sama karena client melakukan koneksi langsung ke alamat server.
+
+**Is the WebSocket protocol still the same after changing the port?**
+
+Ya, protokolnya tetap `ws`. Yang berubah hanya port dari `2000` menjadi `8080`. Server sekarang mendengarkan koneksi di `127.0.0.1:8080`, sedangkan client terhubung ke `ws://127.0.0.1:8080`.
+
+**Terminal capture**
+
+```text
+Server:
+Listening on 127.0.0.1:8080
+New connection from 127.0.0.1:xxxxx
+From client 127.0.0.1:xxxxx: hello from port 8080
+
+Client:
+Connected to ws://127.0.0.1:8080
+Type a message and press enter
+From server: hello from port 8080
+```
