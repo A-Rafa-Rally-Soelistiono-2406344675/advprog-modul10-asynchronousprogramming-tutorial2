@@ -16,8 +16,8 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
         .connect()
         .await?;
 
-    println!("Connected to {WEBSOCKET_URI}");
-    println!("Type a message and press enter");
+    println!("Rafa's Computer - connected to {WEBSOCKET_URI}");
+    println!("Rafa's Computer - type a message and press enter");
 
     let stdin = tokio::io::stdin();
     let mut stdin = BufReader::new(stdin).lines();
@@ -35,7 +35,7 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
             incoming = ws_stream.next() => {
                 match incoming {
                     Some(Ok(message)) if message.is_text() => {
-                        println!("From server: {}", message.as_text().unwrap_or_default());
+                        println!("Rafa's Computer - From server: {}", message.as_text().unwrap_or_default());
                     }
                     Some(Ok(_)) => {}
                     Some(Err(err)) => return Err(Box::new(err) as Box<dyn Error + Send + Sync>),

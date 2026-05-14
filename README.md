@@ -61,3 +61,33 @@ Connected to ws://127.0.0.1:8080
 Type a message and press enter
 From server: hello from port 8080
 ```
+
+## Experiment 2.3: Small Changes, Add IP and Port
+
+**What small modification was added to the broadcast message?**
+
+Saya mengubah server agar pesan yang dibroadcast tidak hanya berisi teks dari client, tetapi juga informasi alamat pengirim. Format pesan sekarang menjadi `From client <IP>:<port>: <message>`. Dengan format ini, setiap client dapat melihat pesan tersebut berasal dari koneksi client yang mana.
+
+**Why is adding IP and port useful?**
+
+Karena aplikasi ini belum memiliki fitur username, alamat `IP:port` bisa menjadi identitas sementara untuk membedakan pengirim. Setiap koneksi client memiliki port lokal yang berbeda, sehingga server dapat menandai pesan dari masing-masing client tanpa perlu sistem login atau nama pengguna.
+
+**What changes were made on the client side?**
+
+Client tetap terhubung ke `ws://127.0.0.1:8080`, tetapi output terminal dibuat lebih informatif dengan label `Rafa's Computer - From server:`. Label ini membantu membedakan pesan yang diterima dari server dengan input yang diketik oleh pengguna.
+
+**Terminal capture**
+
+```text
+Server:
+Listening on 127.0.0.1:8080
+New connection from 127.0.0.1:52422
+New connection from 127.0.0.1:52423
+From client 127.0.0.1:52422: hello from client one
+From client 127.0.0.1:52423: hello from client two
+
+Client:
+Rafa's Computer - connected to ws://127.0.0.1:8080
+Rafa's Computer - type a message and press enter
+Rafa's Computer - From server: From client 127.0.0.1:52422: hello from client one
+```
